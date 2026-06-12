@@ -1,0 +1,24 @@
+description: Sample Sigma rules for TraceBack testing
+rules:
+- description: Detects multiple failed login attempts indicating brute force
+  detection:
+    condition: selection
+    selection:
+      event_type: login_failed
+  id: traceback_001
+  level: high
+  mitre:
+  - T1110
+  title: Multiple Failed Logins
+- description: Detects suspicious PowerShell commands
+  detection:
+    condition: selection
+    selection:
+      description: '*powershell* -enc*'
+      event_type: shell_command
+  id: traceback_002
+  level: critical
+  mitre:
+  - T1059.001
+  title: Suspicious PowerShell Activity
+title: TraceBack Sample Sigma Rules
